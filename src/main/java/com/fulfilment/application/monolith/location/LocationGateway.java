@@ -6,6 +6,10 @@ import jakarta.enterprise.context.ApplicationScoped;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The fixed list of locations where warehouses may be built, with their limits (maximum number of
+ * warehouses and maximum total capacity). Implements the {@link LocationResolver} port.
+ */
 @ApplicationScoped
 public class LocationGateway implements LocationResolver {
 

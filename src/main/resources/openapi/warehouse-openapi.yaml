@@ -64,11 +64,33 @@ paths:
           description: ID of the warehouse unit to archive
           schema:
             type: string
+        - name: reassignTo
+          in: query
+          required: false
+          description: |
+            Business unit code of another active warehouse. If the archived warehouse still fulfils
+            products for stores, those fulfilment links are moved to this warehouse.
+          schema:
+            type: string
+        - name: unlink
+          in: query
+          required: false
+          description: |
+            Set to true to remove the fulfilment links of the archived warehouse instead of moving them.
+          schema:
+            type: boolean
       responses:
         '204':
           description: Warehouse unit archived
+        '400':
+          description: Invalid decision (e.g. both reassignTo and unlink, or an unknown target)
         '404':
           description: Warehouse unit not found
+        '409':
+          description: |
+            Already archived, the reassignment would break a fulfilment rule, or a decision is
+            required: the warehouse still fulfils products for stores. The response lists the affected
+            links and candidate warehouses; repeat the call with `reassignTo` or `unlink=true`.
 
   /warehouse/{businessUnitCode}/replacement:
     post:
