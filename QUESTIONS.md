@@ -120,17 +120,4 @@ catches it?
      The test replaces the gateway and checks that the data was already committed when it
      was called.
 
-4. Little or nothing for getters, generated code or framework behaviour.
-
-Keeping the tests effective over time:
-- Run the whole suite in CI on every pull request, and do not merge on red.
-- Every bug fix starts with a test that reproduces the bug.
-- Use coverage (JaCoCo) as a signal, not a target: look for untested domain and use case
-  code, not for a percentage. Run mutation testing (PIT) on the domain package now and
-  then, to check that tests actually assert something.
-- Keep tests independent and fast: unique test data, cleanup after each test, no order
-  dependencies. Fix or delete flaky tests immediately, because a flaky suite gets ignored.
-- Keep the pyramid: most cases in unit tests, fewer API tests, very few end-to-end tests.
-- If other teams consume the APIs, add contract tests (or the spec-diff check from
-  question 2) so the API does not break silently.
 ```
